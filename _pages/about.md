@@ -17,7 +17,7 @@ My research explores the dynamic upper atmospheres of Jupiter and Saturn, using 
 
 
 
-Alongside my academic research, I’m passionate about making astronomy accessible to a wider audience. In my spare time, I create educational videos that visualise the extraordinary scales, motions and physical processes that shape the Solar System and beyond. This work has been recognised with the 2026 Carl Sagan Medal for Excellence in Public Communication in Planetary Science, the 2026 Sir Arthur Clarke Award for Academic Study/Research, and the 2021 Europlanet Prize for Public Engagement. I was also a finalist for the AAAS Early Career Award for Public Engagement with Science.
+Alongside my academic research, I’m passionate about making astronomy accessible to a wider audience. In my spare time, I create educational videos that visualise the extraordinary scales, motions and physical processes that shape the Solar System and beyond. This work has been recognised with the 2026 Carl Sagan Medal for Excellence in Public Communication in Planetary Science, the 2026 Sir Arthur Clarke Award for Academic Study/Research, and the 2021 Europlanet Prize for Public Engagement. 
 
 
 

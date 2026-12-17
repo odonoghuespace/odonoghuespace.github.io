@@ -16,6 +16,9 @@ main:
   
   - title: "Animations"
     url: https://www.youtube.com/@Interplanetary/videos
+
+  - title: "Interactive tools"
+    url: /interactive-tools/
   
   - title: "Publications"
     url: /publications/  

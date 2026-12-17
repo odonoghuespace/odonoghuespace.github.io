@@ -1,0 +1,188 @@
+---
+layout: archive
+title: "Interactive tools"
+permalink: /interactive-tools/
+author_profile: true
+---
+
+<style>
+  .tools-intro { margin-bottom: 1.5em; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.4em; margin: 0 0 2em; padding: 0; list-style: none; }
+  .tool-card { display: flex; flex-direction: column; margin: 0; border: 1px solid #d8dde3; border-radius: 8px; overflow: hidden; background: #fff; }
+  .tool-card:hover { border-color: #9aa6b2; }
+  .tool-preview { position: relative; display: block; aspect-ratio: 16 / 10; background: #0b0f14; cursor: pointer; border: 0; padding: 0; width: 100%; }
+  .tool-preview video, .tool-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tool-preview .tool-play { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: .7em; letter-spacing: .02em; }
+  .tool-body { display: flex; flex: 1; flex-direction: column; padding: .8em 1em 1em; }
+  .tool-body h2 { margin: 0 0 .3em; padding: 0; border: 0; font-size: 1.05em; }
+  .tool-body p { margin: 0 0 .7em; font-size: .8em; line-height: 1.45; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: auto; font-size: .78em; }
+  .tool-actions a { padding: .35em .8em; border: 1px solid #c3ccd5; border-radius: 5px; text-decoration: none; color: #2f3b47; }
+  .tool-actions a:hover { border-color: #6f7d8b; background: #f4f6f8; }
+  .tool-actions a.tool-launch { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
+  .tool-actions a.tool-launch:hover { background: #185a4a; }
+
+  .tool-overlay { position: fixed; inset: 0; z-index: 10000; display: none; flex-direction: column; background: #0b1016; padding: 12px; }
+  .tool-overlay.open { display: flex; }
+  .tool-overlay-bar { display: flex; align-items: center; gap: 12px; padding: 0 2px 10px; color: #e6edf3; font-size: .85em; }
+  .tool-overlay-bar strong { flex: 1; font-weight: 600; }
+  .tool-overlay-bar a, .tool-overlay-bar button { color: #e6edf3; background: none; border: 1px solid #4a5868; border-radius: 5px; padding: .3em .8em; font: inherit; cursor: pointer; text-decoration: none; }
+  .tool-overlay-bar a:hover, .tool-overlay-bar button:hover { border-color: #9fb0c2; }
+  .tool-overlay iframe { flex: 1; width: 100%; border: 0; border-radius: 6px; background: #000; }
+  body.tool-open { overflow: hidden; }
+</style>
+
+<p class="tools-intro">Browser-based tools I have built for planetary and space-physics research and teaching. They run in your browser with nothing to install. Hover over a preview to play it, press <strong>Launch</strong> to open the tool here, or open it in its own tab.</p>
+
+<ul class="tools-grid">
+  <li class="tool-card">
+    <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/solar-system-explorer/" data-title="Solar System Explorer" aria-label="Launch Solar System Explorer">
+      <video src="/images/tools/solar-system-explorer.mp4" poster="/images/tools/solar-system-explorer.jpg" muted loop playsinline preload="none"></video>
+      <span class="tool-play">Preview</span>
+    </button>
+    <div class="tool-body">
+      <h2>Solar System Explorer</h2>
+      <p>The planets and major moons from JPL ephemerides, 1950–2050, with a Parker spiral and SURF solar-wind runs.</p>
+      <div class="tool-actions">
+        <a class="tool-launch" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/solar-system-explorer/" data-title="Solar System Explorer">Launch</a>
+        <a href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener">New tab ↗</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="tool-card">
+    <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/russell-mcpherron/" data-title="Russell–McPherron Effect" aria-label="Launch Russell–McPherron Effect">
+      <video src="/images/tools/russell-mcpherron.mp4" poster="/images/tools/russell-mcpherron.jpg" muted loop playsinline preload="none"></video>
+      <span class="tool-play">Preview</span>
+    </button>
+    <div class="tool-body">
+      <h2>Russell–McPherron Effect</h2>
+      <p>Sun–Earth geometry behind the Russell–McPherron effect, with magnetic local-time maps for Earth and the giant planets.</p>
+      <div class="tool-actions">
+        <a class="tool-launch" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/russell-mcpherron/" data-title="Russell–McPherron Effect">Launch</a>
+        <a href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener">New tab ↗</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="tool-card">
+    <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/planetary-mag-fields/" data-title="Planetary Magnetic Field Explorer" aria-label="Launch Planetary Magnetic Field Explorer">
+      <video src="/images/tools/planetary-mag-fields.mp4" poster="/images/tools/planetary-mag-fields.jpg" muted loop playsinline preload="none"></video>
+      <span class="tool-play">Preview</span>
+    </button>
+    <div class="tool-body">
+      <h2>Planetary Magnetic Field Explorer</h2>
+      <p>Field lines traced from published models for Earth, Jupiter, Saturn, Uranus and Neptune, with moon flux tubes and auroral footprints.</p>
+      <div class="tool-actions">
+        <a class="tool-launch" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/planetary-mag-fields/" data-title="Planetary Magnetic Field Explorer">Launch</a>
+        <a href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener">New tab ↗</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="tool-card">
+    <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/nirspec-echelle-simulator/" data-title="NIRSPEC Echelle Simulator" aria-label="Launch NIRSPEC Echelle Simulator">
+      <video src="/images/tools/nirspec-echelle-simulator.mp4" poster="/images/tools/nirspec-echelle-simulator.jpg" muted loop playsinline preload="none"></video>
+      <span class="tool-play">Preview</span>
+    </button>
+    <div class="tool-body">
+      <h2>NIRSPEC Echelle Simulator</h2>
+      <p>Echelle format for Keck NIRSPEC, before and after its upgrade: orders on the detector, filters, sky lines and planet Doppler shifts.</p>
+      <div class="tool-actions">
+        <a class="tool-launch" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/nirspec-echelle-simulator/" data-title="NIRSPEC Echelle Simulator">Launch</a>
+        <a href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener">New tab ↗</a>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<div class="tool-overlay" id="toolOverlay" role="dialog" aria-modal="true" aria-labelledby="toolOverlayTitle">
+  <div class="tool-overlay-bar">
+    <strong id="toolOverlayTitle"></strong>
+    <a id="toolOverlayTab" href="#" target="_blank" rel="noopener">Open full page ↗</a>
+    <button id="toolOverlayClose" type="button" aria-label="Close">Close ✕</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay = document.getElementById('toolOverlay');
+  var title = document.getElementById('toolOverlayTitle');
+  var tab = document.getElementById('toolOverlayTab');
+  var closeButton = document.getElementById('toolOverlayClose');
+  var frame = null, opener = null;
+  // Lift the overlay out of the page column so it covers the site header too.
+  document.body.appendChild(overlay);
+  // Small or touch screens get the tool in its own tab instead of an overlay.
+  var compact = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function open(url, name, from) {
+    if (compact.matches) { window.open(url, '_blank', 'noopener'); return; }
+    close();
+    opener = from;
+    title.textContent = name;
+    tab.href = url;
+    frame = document.createElement('iframe');
+    frame.src = url;
+    frame.title = name;
+    frame.allow = 'fullscreen';
+    frame.allowFullscreen = true;
+    // The tools share this site's origin, so Escape inside a tool can close the
+    // overlay too, unless the tool used the key itself or has a dialog open.
+    frame.addEventListener('load', function () {
+      try {
+        var inner = frame.contentWindow;
+        inner.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !event.defaultPrevented &&
+              !inner.document.querySelector('dialog[open]')) close();
+        });
+      } catch (error) { /* another origin: the Close button still works */ }
+    });
+    overlay.appendChild(frame);
+    overlay.classList.add('open');
+    document.body.classList.add('tool-open');
+    frame.focus();
+  }
+  // Closing removes the iframe so the tool stops and frees the graphics card.
+  function close() {
+    if (!frame) return;
+    frame.src = 'about:blank';
+    frame.remove();
+    frame = null;
+    overlay.classList.remove('open');
+    document.body.classList.remove('tool-open');
+    if (opener) opener.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-launch]'), function (el) {
+    el.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
+      event.preventDefault();
+      open(el.getAttribute('data-launch'), el.getAttribute('data-title'), el);
+    });
+  });
+  closeButton.addEventListener('click', close);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && frame) close();
+  });
+
+  // Previews play on hover or keyboard focus; on touch screens, while on screen.
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.tool-preview video'));
+  function play(video) { if (!calm.matches) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } }
+  function pause(video) { video.pause(); }
+  videos.forEach(function (video) {
+    var card = video.closest('.tool-card');
+    card.addEventListener('mouseenter', function () { play(video); });
+    card.addEventListener('mouseleave', function () { pause(video); });
+    card.addEventListener('focusin', function () { play(video); });
+    card.addEventListener('focusout', function () { pause(video); });
+  });
+  if (compact.matches && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.isIntersecting ? play(entry.target) : pause(entry.target); });
+    }, { threshold: 0.6 });
+    videos.forEach(function (video) { seen.observe(video); });
+  }
+})();
+</script>

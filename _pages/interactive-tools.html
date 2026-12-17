@@ -32,12 +32,12 @@ author_profile: true
   body.tool-open { overflow: hidden; }
 </style>
 
-<p class="tools-intro">Research and teaching tools that run in your browser. Hover to preview; <strong>Launch</strong> opens them here.</p>
+<p class="tools-intro">Research and teaching tools that run in your browser. <strong>Launch</strong> opens them here.</p>
 
 <ul class="tools-grid">
   <li class="tool-card">
     <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/solar-system-explorer/" data-title="Solar System Explorer" aria-label="Launch Solar System Explorer">
-      <video src="/images/tools/solar-system-explorer.mp4" poster="/images/tools/solar-system-explorer.jpg" muted loop playsinline preload="none"></video>
+      <video src="/images/tools/solar-system-explorer.mp4?v=3s" poster="/images/tools/solar-system-explorer.jpg?v=3s" muted loop playsinline preload="metadata"></video>
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
@@ -52,7 +52,7 @@ author_profile: true
 
   <li class="tool-card">
     <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/russell-mcpherron/" data-title="Russell–McPherron Effect" aria-label="Launch Russell–McPherron Effect">
-      <video src="/images/tools/russell-mcpherron.mp4" poster="/images/tools/russell-mcpherron.jpg" muted loop playsinline preload="none"></video>
+      <video src="/images/tools/russell-mcpherron.mp4?v=3s" poster="/images/tools/russell-mcpherron.jpg?v=3s" muted loop playsinline preload="metadata"></video>
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
@@ -67,7 +67,7 @@ author_profile: true
 
   <li class="tool-card">
     <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/planetary-mag-fields/" data-title="Planetary Magnetic Field Explorer" aria-label="Launch Planetary Magnetic Field Explorer">
-      <video src="/images/tools/planetary-mag-fields.mp4" poster="/images/tools/planetary-mag-fields.jpg" muted loop playsinline preload="none"></video>
+      <video src="/images/tools/planetary-mag-fields.mp4?v=3s" poster="/images/tools/planetary-mag-fields.jpg?v=3s" muted loop playsinline preload="metadata"></video>
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
@@ -82,7 +82,7 @@ author_profile: true
 
   <li class="tool-card">
     <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/h3p-spectrum-generator/" data-title="H3+ Spectrum Generator" aria-label="Launch H3+ Spectrum Generator">
-      <video src="/images/tools/h3p-spectrum-generator.mp4" poster="/images/tools/h3p-spectrum-generator.jpg" muted loop playsinline preload="none"></video>
+      <video src="/images/tools/h3p-spectrum-generator.mp4?v=3s" poster="/images/tools/h3p-spectrum-generator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
@@ -97,7 +97,7 @@ author_profile: true
 
   <li class="tool-card">
     <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/nirspec-echelle-simulator/" data-title="NIRSPEC Echelle Simulator" aria-label="Launch NIRSPEC Echelle Simulator">
-      <video src="/images/tools/nirspec-echelle-simulator.mp4" poster="/images/tools/nirspec-echelle-simulator.jpg" muted loop playsinline preload="none"></video>
+      <video src="/images/tools/nirspec-echelle-simulator.mp4?v=3s" poster="/images/tools/nirspec-echelle-simulator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
@@ -182,21 +182,25 @@ author_profile: true
     if (event.key === 'Escape' && frame) close();
   });
 
-  // Previews play on hover or keyboard focus; on touch screens, while on screen.
+  // Previews loop while on screen. With reduced motion set, they play only on hover or focus.
   var videos = Array.prototype.slice.call(document.querySelectorAll('.tool-preview video'));
-  function play(video) { if (!calm.matches) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } }
+  function play(video) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   function pause(video) { video.pause(); }
+  function auto() { return !calm.matches && 'IntersectionObserver' in window; }
   videos.forEach(function (video) {
+    video.preload = 'auto';
     var card = video.closest('.tool-card');
-    card.addEventListener('mouseenter', function () { play(video); });
-    card.addEventListener('mouseleave', function () { pause(video); });
-    card.addEventListener('focusin', function () { play(video); });
-    card.addEventListener('focusout', function () { pause(video); });
+    card.addEventListener('mouseenter', function () { if (!auto()) play(video); });
+    card.addEventListener('mouseleave', function () { if (!auto()) pause(video); });
+    card.addEventListener('focusin', function () { if (!auto()) play(video); });
+    card.addEventListener('focusout', function () { if (!auto()) pause(video); });
   });
-  if (compact.matches && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.isIntersecting ? play(entry.target) : pause(entry.target); });
-    }, { threshold: 0.6 });
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && auto()) play(entry.target); else if (!entry.isIntersecting) pause(entry.target);
+      });
+    }, { threshold: 0.4 });
     videos.forEach(function (video) { seen.observe(video); });
   }
 })();

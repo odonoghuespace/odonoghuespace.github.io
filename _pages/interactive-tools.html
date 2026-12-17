@@ -7,16 +7,16 @@ author_profile: true
 
 <style>
   .tools-intro { margin-bottom: 1.5em; }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.4em; margin: 0 0 2em; padding: 0; list-style: none; }
-  .tool-card { display: flex; flex-direction: column; margin: 0; border: 1px solid #d8dde3; border-radius: 8px; overflow: hidden; background: #fff; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: 1.2em; margin: 0 0 2em; padding: 0; list-style: none; }
+  .tool-card { margin: 0; border: 1px solid #d8dde3; border-radius: 8px; overflow: hidden; background: #fff; }
   .tool-card:hover { border-color: #9aa6b2; }
   .tool-preview { position: relative; display: block; aspect-ratio: 16 / 10; background: #0b0f14; cursor: pointer; border: 0; padding: 0; width: 100%; }
   .tool-preview video, .tool-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .tool-preview .tool-play { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: .7em; letter-spacing: .02em; }
-  .tool-body { display: flex; flex: 1; flex-direction: column; padding: .8em 1em 1em; }
-  .tool-body h2 { margin: 0 0 .3em; padding: 0; border: 0; font-size: 1.05em; }
-  .tool-body p { margin: 0 0 .7em; font-size: .8em; line-height: 1.45; }
-  .tool-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: auto; font-size: .78em; }
+  .tool-body { padding: .6em .9em .8em; }
+  .tool-body h2 { margin: 0; padding: 0; border: 0; font-size: 1em; line-height: 1.3; }
+  .tool-body p { margin: .1em 0 .6em; font-size: .78em; line-height: 1.35; color: #5a6672; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: .5em; font-size: .78em; }
   .tool-actions a { padding: .35em .8em; border: 1px solid #c3ccd5; border-radius: 5px; text-decoration: none; color: #2f3b47; }
   .tool-actions a:hover { border-color: #6f7d8b; background: #f4f6f8; }
   .tool-actions a.tool-launch { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
@@ -32,7 +32,7 @@ author_profile: true
   body.tool-open { overflow: hidden; }
 </style>
 
-<p class="tools-intro">Browser-based tools I have built for planetary and space-physics research and teaching. They run in your browser with nothing to install. Hover over a preview to play it, press <strong>Launch</strong> to open the tool here, or open it in its own tab.</p>
+<p class="tools-intro">Research and teaching tools that run in your browser. Hover to preview; <strong>Launch</strong> opens them here.</p>
 
 <ul class="tools-grid">
   <li class="tool-card">
@@ -42,7 +42,7 @@ author_profile: true
     </button>
     <div class="tool-body">
       <h2>Solar System Explorer</h2>
-      <p>The planets and major moons from JPL ephemerides, 1950–2050, with a Parker spiral and SURF solar-wind runs.</p>
+      <p>Planets, moons and solar wind, 1950–2050</p>
       <div class="tool-actions">
         <a class="tool-launch" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/solar-system-explorer/" data-title="Solar System Explorer">Launch</a>
         <a href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener">New tab ↗</a>
@@ -57,7 +57,7 @@ author_profile: true
     </button>
     <div class="tool-body">
       <h2>Russell–McPherron Effect</h2>
-      <p>Sun–Earth geometry behind the Russell–McPherron effect, with magnetic local-time maps for Earth and the giant planets.</p>
+      <p>Seasonal solar-wind coupling</p>
       <div class="tool-actions">
         <a class="tool-launch" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/russell-mcpherron/" data-title="Russell–McPherron Effect">Launch</a>
         <a href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener">New tab ↗</a>
@@ -71,11 +71,26 @@ author_profile: true
       <span class="tool-play">Preview</span>
     </button>
     <div class="tool-body">
-      <h2>Planetary Magnetic Field Explorer</h2>
-      <p>Field lines traced from published models for Earth, Jupiter, Saturn, Uranus and Neptune, with moon flux tubes and auroral footprints.</p>
+      <h2>Planetary Magnetic Fields</h2>
+      <p>Field lines of Earth and the giant planets</p>
       <div class="tool-actions">
         <a class="tool-launch" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/planetary-mag-fields/" data-title="Planetary Magnetic Field Explorer">Launch</a>
         <a href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener">New tab ↗</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="tool-card">
+    <button class="tool-preview" type="button" data-launch="https://odonoghuespace.github.io/h3p-spectrum-generator/" data-title="H3+ Spectrum Generator" aria-label="Launch H3+ Spectrum Generator">
+      <video src="/images/tools/h3p-spectrum-generator.mp4" poster="/images/tools/h3p-spectrum-generator.jpg" muted loop playsinline preload="none"></video>
+      <span class="tool-play">Preview</span>
+    </button>
+    <div class="tool-body">
+      <h2>H<sub>3</sub><sup>+</sup> Spectrum Generator</h2>
+      <p>Model H<sub>3</sub><sup>+</sup> emission, 0.5–10 µm</p>
+      <div class="tool-actions">
+        <a class="tool-launch" href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/h3p-spectrum-generator/" data-title="H3+ Spectrum Generator">Launch</a>
+        <a href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener">New tab ↗</a>
       </div>
     </div>
   </li>
@@ -87,7 +102,7 @@ author_profile: true
     </button>
     <div class="tool-body">
       <h2>NIRSPEC Echelle Simulator</h2>
-      <p>Echelle format for Keck NIRSPEC, before and after its upgrade: orders on the detector, filters, sky lines and planet Doppler shifts.</p>
+      <p>Plan Keck NIRSPEC echelle settings</p>
       <div class="tool-actions">
         <a class="tool-launch" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener" data-launch="https://odonoghuespace.github.io/nirspec-echelle-simulator/" data-title="NIRSPEC Echelle Simulator">Launch</a>
         <a href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener">New tab ↗</a>

@@ -126,9 +126,9 @@ author_profile: true
   var tab = document.getElementById('toolOverlayTab');
   var closeButton = document.getElementById('toolOverlayClose');
   var frame = null, opener = null;
-  // Lift the overlay out of the page column so it covers the site header too.
+  /* Lift the overlay out of the page column so it covers the site header too. */
   document.body.appendChild(overlay);
-  // Small or touch screens get the tool in its own tab instead of an overlay.
+  /* Small or touch screens get the tool in its own tab instead of an overlay. */
   var compact = window.matchMedia('(max-width: 760px), (pointer: coarse)');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -143,8 +143,8 @@ author_profile: true
     frame.title = name;
     frame.allow = 'fullscreen';
     frame.allowFullscreen = true;
-    // The tools share this site's origin, so Escape inside a tool can close the
-    // overlay too, unless the tool used the key itself or has a dialog open.
+    /* The tools share this site's origin, so Escape inside a tool can close the */
+    /* overlay too, unless the tool used the key itself or has a dialog open. */
     frame.addEventListener('load', function () {
       try {
         var inner = frame.contentWindow;
@@ -159,7 +159,7 @@ author_profile: true
     document.body.classList.add('tool-open');
     frame.focus();
   }
-  // Closing removes the iframe so the tool stops and frees the graphics card.
+  /* Closing removes the iframe so the tool stops and frees the graphics card. */
   function close() {
     if (!frame) return;
     frame.src = 'about:blank';
@@ -182,7 +182,7 @@ author_profile: true
     if (event.key === 'Escape' && frame) close();
   });
 
-  // Previews loop while on screen. With reduced motion set, they play only on hover or focus.
+  /* Previews loop while on screen. With reduced motion set, they play only on hover or focus. */
   var videos = Array.prototype.slice.call(document.querySelectorAll('.tool-preview video'));
   function play(video) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   function pause(video) { video.pause(); }

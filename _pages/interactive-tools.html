@@ -7,14 +7,16 @@ author_profile: true
 
 <style>
   .tools-intro { margin-bottom: 1.5em; }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: 1.2em; margin: 0 0 2em; padding: 0; list-style: none; }
+  .tools-section { margin: 0 0 2em; }
+  .tools-section > h2 { margin: 0 0 .75em; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); align-items: start; gap: 1.2em; margin: 0; padding: 0; list-style: none; }
   .tool-card { margin: 0; border: 1px solid #d8dde3; border-radius: 8px; overflow: hidden; background: #fff; }
   .tool-card:hover { border-color: #9aa6b2; }
   .tool-preview { position: relative; display: block; text-decoration: none; aspect-ratio: 16 / 10; background: #0b0f14; cursor: pointer; border: 0; padding: 0; width: 100%; }
   .tool-preview video, .tool-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .tool-preview .tool-play { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: .7em; letter-spacing: .02em; }
   .tool-body { padding: .6em .9em .8em; }
-  .tool-body h2 { margin: 0; padding: 0; border: 0; font-size: 1em; line-height: 1.3; }
+  .tool-body h3 { margin: 0; padding: 0; border: 0; font-size: 1em; line-height: 1.3; }
   .tool-body p { margin: .1em 0 .6em; font-size: .78em; line-height: 1.35; color: #5a6672; }
   .tool-actions { display: flex; flex-wrap: wrap; gap: .5em; font-size: .78em; }
   .tool-actions a { padding: .35em .8em; border: 1px solid #c3ccd5; border-radius: 5px; text-decoration: none; color: #2f3b47; }
@@ -24,92 +26,106 @@ author_profile: true
 
 </style>
 
-<p class="tools-intro">Research and teaching tools that run in your browser. <strong>Launch</strong> opens each in a new tab.</p>
+<p class="tools-intro">Browser-based tools for exploring the Solar System, teaching, and planning observations.</p>
 
-<ul class="tools-grid">
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener" aria-label="Launch Solar System Explorer (new tab)">
-      <video src="/images/tools/solar-system-explorer.mp4?v=3s" poster="/images/tools/solar-system-explorer.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>Solar System Explorer</h2>
-      <p>Planets, moons and solar wind, 1950–2050</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener">Launch ↗</a>
+<section class="tools-section" aria-labelledby="for-public-teaching">
+  <h2 id="for-public-teaching">For Public &amp; Teaching</h2>
+  <ul class="tools-grid">
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener" aria-label="Launch Solar System Explorer (new tab)">
+        <video src="/images/tools/solar-system-explorer.mp4?v=3s" poster="/images/tools/solar-system-explorer.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>Solar System Explorer</h3>
+        <p>Planets, moons and solar wind, 1950–2050</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/solar-system-explorer/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
+    </li>
 
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener" aria-label="Launch Russell–McPherron Effect (new tab)">
-      <video src="/images/tools/russell-mcpherron.mp4?v=3s" poster="/images/tools/russell-mcpherron.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>Russell–McPherron Effect</h2>
-      <p>Seasonal solar-wind coupling</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener">Launch ↗</a>
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/planet-tilts-and-spins/" target="_blank" rel="noopener" aria-label="Launch Planet Tilts and Spins (new tab)">
+        <video src="/images/tools/planet-tilts-and-spins.mp4?v=3s" poster="/images/tools/planet-tilts-and-spins.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>Planet Tilts and Spins</h3>
+        <p>True axial tilts and rotation, equal size or to scale</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/planet-tilts-and-spins/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
+    </li>
 
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener" aria-label="Launch Planetary Magnetic Field Explorer (new tab)">
-      <video src="/images/tools/planetary-mag-fields.mp4?v=3s" poster="/images/tools/planetary-mag-fields.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>Planetary Magnetic Fields</h2>
-      <p>Field lines of Earth and the giant planets</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener">Launch ↗</a>
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener" aria-label="Launch Russell–McPherron Effect (new tab)">
+        <video src="/images/tools/russell-mcpherron.mp4?v=3s" poster="/images/tools/russell-mcpherron.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>Russell–McPherron Effect</h3>
+        <p>Seasonal solar-wind coupling</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/russell-mcpherron/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
+    </li>
+  </ul>
+</section>
 
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener" aria-label="Launch H3+ Spectrum Generator (new tab)">
-      <video src="/images/tools/h3p-spectrum-generator.mp4?v=3s" poster="/images/tools/h3p-spectrum-generator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>H<sub>3</sub><sup>+</sup> Spectrum Generator</h2>
-      <p>Model H<sub>3</sub><sup>+</sup> emission, 0.5–10 µm</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener">Launch ↗</a>
+<section class="tools-section" aria-labelledby="for-scientists-public">
+  <h2 id="for-scientists-public">For Scientists &amp; Public</h2>
+  <ul class="tools-grid">
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener" aria-label="Launch Planetary Magnetic Field Explorer (new tab)">
+        <video src="/images/tools/planetary-mag-fields.mp4?v=3s" poster="/images/tools/planetary-mag-fields.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>Planetary Magnetic Fields</h3>
+        <p>Field lines of Earth and the giant planets</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/planetary-mag-fields/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
+    </li>
+  </ul>
+</section>
 
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener" aria-label="Launch NIRSPEC Echelle Simulator (new tab)">
-      <video src="/images/tools/nirspec-echelle-simulator.mp4?v=3s" poster="/images/tools/nirspec-echelle-simulator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>NIRSPEC Echelle Simulator</h2>
-      <p>Plan Keck NIRSPEC echelle settings</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener">Launch ↗</a>
+<section class="tools-section" aria-labelledby="for-scientists">
+  <h2 id="for-scientists">For Scientists</h2>
+  <ul class="tools-grid">
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener" aria-label="Launch H3+ Spectrum Generator (new tab)">
+        <video src="/images/tools/h3p-spectrum-generator.mp4?v=3s" poster="/images/tools/h3p-spectrum-generator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>H<sub>3</sub><sup>+</sup> Spectrum Generator</h3>
+        <p>Model H<sub>3</sub><sup>+</sup> emission, 0.5–10 µm</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/h3p-spectrum-generator/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
-  <li class="tool-card">
-    <a class="tool-preview" href="https://odonoghuespace.github.io/planet-tilts-and-spins/" target="_blank" rel="noopener" aria-label="Launch Planet Tilts and Spins (new tab)">
-      <video src="/images/tools/planet-tilts-and-spins.mp4?v=3s" poster="/images/tools/planet-tilts-and-spins.jpg?v=3s" muted loop playsinline preload="metadata"></video>
-      <span class="tool-play">Preview</span>
-    </a>
-    <div class="tool-body">
-      <h2>Planet Tilts and Spins</h2>
-      <p>True axial tilts and rotation, equal size or to scale</p>
-      <div class="tool-actions">
-        <a class="tool-launch" href="https://odonoghuespace.github.io/planet-tilts-and-spins/" target="_blank" rel="noopener">Launch ↗</a>
+    </li>
+
+    <li class="tool-card">
+      <a class="tool-preview" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener" aria-label="Launch NIRSPEC Echelle Simulator (new tab)">
+        <video src="/images/tools/nirspec-echelle-simulator.mp4?v=3s" poster="/images/tools/nirspec-echelle-simulator.jpg?v=3s" muted loop playsinline preload="metadata"></video>
+        <span class="tool-play">Preview</span>
+      </a>
+      <div class="tool-body">
+        <h3>NIRSPEC Echelle Simulator</h3>
+        <p>Plan Keck NIRSPEC echelle settings</p>
+        <div class="tool-actions">
+          <a class="tool-launch" href="https://odonoghuespace.github.io/nirspec-echelle-simulator/" target="_blank" rel="noopener">Launch ↗</a>
+        </div>
       </div>
-    </div>
-  </li>
-</ul>
+    </li>
+  </ul>
+</section>
 
 
 <script>
